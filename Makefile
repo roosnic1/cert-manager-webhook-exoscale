@@ -33,7 +33,8 @@ build:
 
 .PHONY: docker-build
 docker-build:
-	docker build -t "$(IMAGE_NAME):$(IMAGE_TAG)" --network host .
+	docker buildx build --platform linux/amd64,linux/arm64 -t "$(IMAGE_NAME):$(IMAGE_TAG)" --network host .
+
 
 .PHONY: rendered-manifest.yaml
 rendered-manifest.yaml: $(OUT)/rendered-manifest.yaml
